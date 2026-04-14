@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import bodyParser from 'body-parser';
 import express from 'express';
 
+
 const app = express();
 
 app.use(express.static('images'));
@@ -19,6 +20,10 @@ app.use((req, res, next) => {
 });
 
 app.get('/places', async (req, res) => {
+  console.log('Iniciando delay para /places');
+  await new Promise(resolve => setTimeout(resolve, 2000)); // Delay de 2 segundos
+  console.log('Delay terminado, enviando respuesta para /places');
+  
   const fileContent = await fs.readFile('./data/places.json');
 
   const placesData = JSON.parse(fileContent);
@@ -27,6 +32,10 @@ app.get('/places', async (req, res) => {
 });
 
 app.get('/user-places', async (req, res) => {
+  console.log('Iniciando delay para /user-places');
+  await new Promise(resolve => setTimeout(resolve, 2000)); // Delay de 2 segundos
+  console.log('Delay terminado, enviando respuesta para /user-places');
+  
   const fileContent = await fs.readFile('./data/user-places.json');
 
   const places = JSON.parse(fileContent);
@@ -50,4 +59,6 @@ app.use((req, res, next) => {
   res.status(404).json({ message: '404 - Not Found' });
 });
 
-app.listen(3000);
+app.listen(3000, () => {
+  console.log('Backend corriendo en http://localhost:3000');
+});
